@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # 1. Elasticsearch 서비스 설정
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: elasticsearch
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.security.http.ssl.enabled=false
+    networks: # 이 서비스를 'elastic-network'에 연결합니다.
+      - elastic-network
+    restart: unless-stopped
+
+  # 2. Logstash 서비스 설정
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.10.0
+    container_name: logstash
+    ports:
+      - "5044:5044"
+      - "9600:9600"
+    volumes:
+      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+    depends_on:
+      - elasticsearch
+    networks: # 이 서비스도 'elastic-network'에 연결합니다.
+      - elastic-network
+    restart: unless-stopped
+
+# 3. 사용할 네트워크 정의
+networks:
+  elastic-network: # 'elastic-network'라는 이름의 네트워크를 생성합니다.
+    driver: bridge # 기본 네트워크 드라이버(bridge)를 사용합니다.

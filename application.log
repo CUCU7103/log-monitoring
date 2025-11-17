@@ -1,0 +1,4 @@
+2025-11-15 13:13:59 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-11-15 13:13:59 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-11-15 13:13:59 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-11-15 13:13:59 INFO  [http-nio-8080-exec-1] k.c.s.a.SimpleShortenUrlService - shortenUrl 생성: ShortenUrl(originalUrl=https://www.inflearn.com/, shortenUrlKey=CbsmW74M, redirectCount=0)
